@@ -1,0 +1,324 @@
+<!DOCTYPE html> 
+<html lang="ko"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>MY MULTIVERSE APP HUB</title> 
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+    <style> 
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; } 
+
+        body { 
+            background: #040208;
+            width: 100vw;
+            height: 100vh;
+            display: flex; 
+            flex-direction: column;
+            font-family: 'Noto Sans KR', sans-serif; 
+            padding: 40px;
+            color: #fff;
+            overflow: hidden;
+        } 
+
+        .hub-header {
+            text-align: center;
+            margin-bottom: 30px;
+            flex-shrink: 0;
+        }
+
+        .hub-header h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.6rem;
+            background: linear-gradient(90deg, #ff0055, #00ffff, #ffe600);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            margin-bottom: 10px;
+        }
+
+        .hub-header p {
+            font-size: 0.95rem;
+            color: #8a81a8;
+            font-weight: 500;
+        }
+
+        /* 화면 전체를 채우는 2x2 그리드 레이아웃 */
+        .app-grid { 
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 24px;
+            flex-grow: 1;
+            width: 100%;
+            height: 100%;
+        } 
+
+        a { text-decoration: none; display: block; height: 100%; } 
+
+        .app-card { 
+            position: relative;
+            height: 100%;
+            border-radius: 24px; 
+            padding: 35px; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: space-between; 
+            transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1); 
+            overflow: hidden;
+            border: 2px solid transparent;
+        } 
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            z-index: 5;
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .action-badge {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.75rem;
+            padding: 12px 18px;
+            border-radius: 14px;
+            z-index: 5;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .card-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 5;
+        }
+
+        .app-name {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .app-desc {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* --------------------------------------------------
+           1. 점심 메뉴 레이싱 (🏎️ 아스팔트 & 니트로 테마)
+        -------------------------------------------------- */
+        .card-racing {
+            background: linear-gradient(135deg, #120e00 0%, #2a2000 60%, #473800 100%);
+            border-color: #ffb700;
+        }
+        .card-racing .icon-box {
+            background: linear-gradient(135deg, #ffcc00, #ff6600);
+            color: #000;
+        }
+        .card-racing .app-name { color: #ffe600; text-shadow: 0 0 10px rgba(255, 230, 0, 0.3); }
+        .card-racing .app-desc { color: #e6c280; }
+        .card-racing .action-badge { background: #ffcc00; color: #110000; }
+        .card-racing::before {
+            content: ""; position: absolute;
+            top: 50%; left: -100%; width: 100%; height: 8px;
+            background: repeating-linear-gradient(90deg, #ffcc00 0, #ffcc00 40px, transparent 40px, transparent 80px);
+            opacity: 0.2; transform: translateY(-50%);
+            transition: left 0.6s ease;
+        }
+        a:hover .card-racing {
+            transform: scale(1.015);
+            box-shadow: 0 15px 40px rgba(255, 183, 0, 0.35);
+            border-color: #ffffff;
+        }
+        a:hover .card-racing::before { left: 100%; }
+        a:hover .card-racing .icon-box { transform: rotate(-10deg) scale(1.1); }
+        a:hover .card-racing .action-badge { background: #ffffff; color: #ff6600; }
+
+        /* --------------------------------------------------
+           2. 여행지 고르기 (✈️ 사이버 판타지 공항 테마)
+        -------------------------------------------------- */
+        .card-voyage {
+            background: linear-gradient(135deg, #021526 0%, #032b48 60%, #084c77 100%);
+            border-color: #00d2ff;
+        }
+        .card-voyage .icon-box {
+            background: linear-gradient(135deg, #00d2ff, #0055ff);
+            color: #fff;
+        }
+        .card-voyage .app-name { color: #80e5ff; text-shadow: 0 0 10px rgba(0, 210, 255, 0.3); }
+        .card-voyage .app-desc { color: #a1d6e2; }
+        .card-voyage .action-badge { background: #00d2ff; color: #021526; }
+        .card-voyage::after {
+            content: "✈️"; position: absolute;
+            right: 40px; bottom: -30px; font-size: 7rem;
+            opacity: 0.1; transition: all 0.5s ease;
+        }
+        a:hover .card-voyage {
+            transform: scale(1.015);
+            box-shadow: 0 15px 40px rgba(0, 210, 255, 0.35);
+            border-color: #ffffff;
+        }
+        a:hover .card-voyage::after {
+            transform: translate(20px, -40px) scale(1.15);
+            opacity: 0.25;
+        }
+        a:hover .card-voyage .icon-box { transform: translateY(-4px) scale(1.1); }
+        a:hover .card-voyage .action-badge { background: #ffffff; color: #0055ff; }
+
+        /* --------------------------------------------------
+           3. 2D 레트로 게임 (👾 8-Bit 오락기 네온 테마)
+        -------------------------------------------------- */
+        .card-arcade {
+            background: linear-gradient(135deg, #200018 0%, #420032 60%, #6b0042 100%);
+            border-color: #ff0055;
+        }
+        .card-arcade .icon-box {
+            background: linear-gradient(135deg, #ff0055, #ff00aa);
+            color: #fff;
+        }
+        .card-arcade .app-name { 
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.15rem; 
+            color: #ff66a3; 
+            text-shadow: 0 0 10px rgba(255, 0, 85, 0.4); 
+        }
+        .card-arcade .app-desc { color: #f5a3c7; }
+        .card-arcade .action-badge { 
+            font-family: 'Press Start 2P', monospace;
+            background: #ff0055; color: #ffe600; text-shadow: 1px 1px #000; 
+        }
+        .card-arcade::before {
+            content: ""; position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.4) 50%);
+            background-size: 100% 4px; z-index: 1; pointer-events: none;
+        }
+        a:hover .card-arcade {
+            transform: scale(1.015);
+            box-shadow: 0 15px 40px rgba(255, 0, 85, 0.45);
+            border-color: #ffe600;
+        }
+        a:hover .card-arcade .icon-box { transform: scale(1.15) rotate(5deg); }
+        a:hover .card-arcade .action-badge { background: #ffe600; color: #ff0055; text-shadow: none; }
+
+        /* --------------------------------------------------
+           4. 심리테스트 (🧠 사이키델릭 마인드 테마)
+        -------------------------------------------------- */
+        .card-psycho {
+            background: linear-gradient(135deg, #130024 0%, #2a004a 60%, #4a0072 100%);
+            border-color: #a855f7;
+        }
+        .card-psycho .icon-box {
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            color: #fff;
+        }
+        .card-psycho .app-name { color: #d8b4fe; text-shadow: 0 0 10px rgba(168, 85, 247, 0.4); }
+        .card-psycho .app-desc { color: #c4b5fd; }
+        .card-psycho .action-badge { background: #a855f7; color: #ffffff; }
+        .card-psycho::after {
+            content: ""; position: absolute;
+            right: -50px; bottom: -50px; width: 220px; height: 220px;
+            background: rgba(168, 85, 247, 0.25);
+            filter: blur(50px); border-radius: 50%;
+            transition: all 0.5s ease;
+        }
+        a:hover .card-psycho {
+            transform: scale(1.015);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.45);
+            border-color: #00ff88;
+        }
+        a:hover .card-psycho::after {
+            width: 300px; height: 300px; background: rgba(0, 255, 136, 0.2);
+        }
+        a:hover .card-psycho .app-name { color: #00ff88; }
+        a:hover .card-psycho .icon-box { transform: scale(1.1) rotate(-5deg); }
+        a:hover .card-psycho .action-badge { background: #00ff88; color: #0f172a; }
+
+        /* 모바일 화면 대응 (1열로 변경) */
+        @media (max-width: 868px) {
+            body { height: auto; overflow-y: auto; padding: 20px; }
+            .app-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .app-card { min-height: 180px; }
+        }
+    </style> 
+</head> 
+<body> 
+
+    <div class="hub-header">
+        <h1>PORTFOLIO HUB</h1>
+        <p>원하는 어플리케이션을 선택해 실행하세요</p>
+    </div>
+
+    <div class="app-grid"> 
+        <!-- 1. 점심 메뉴 레이싱 -->
+        <a href="https://gkswjddn080430.github.io/lunch-racing/" target="_blank"> 
+            <div class="app-card card-racing">
+                <div class="card-top">
+                    <div class="icon-box">🍱</div>
+                    <span class="action-badge">RACE ▶</span>
+                </div>
+                <div class="card-bottom">
+                    <span class="app-name">점심 메뉴 레이싱</span>
+                    <span class="app-desc">오늘 점심 뭐 먹지? 스피디한 메뉴 결정전!</span>
+                </div>
+            </div> 
+        </a> 
+
+        <!-- 2. 여행지 진단 -->
+        <a href="https://gkswjddn080430.github.io/SIGNATURE-VOYAGE/" target="_blank"> 
+            <div class="app-card card-voyage">
+                <div class="card-top">
+                    <div class="icon-box">✈️</div>
+                    <span class="action-badge">FLY ▶</span>
+                </div>
+                <div class="card-bottom">
+                    <span class="app-name">나와 어울리는 여행지는?</span>
+                    <span class="app-desc">나만의 여행 스타일과 완벽한 목적지 찾기</span>
+                </div>
+            </div> 
+        </a> 
+
+        <!-- 3. 레트로 미니게임 -->
+        <a href="https://gkswjddn080430.github.io/game1/" target="_blank"> 
+            <div class="app-card card-arcade">
+                <div class="card-top">
+                    <div class="icon-box">👾</div>
+                    <span class="action-badge">PLAY ▶</span>
+                </div>
+                <div class="card-bottom">
+                    <span class="app-name">2D 레트로 미니 게임</span>
+                    <span class="app-desc">추억의 오락실 아케이드 슈팅 액션</span>
+                </div>
+            </div> 
+        </a> 
+
+        <!-- 4. 심리테스트 -->
+        <a href="https://gkswjddn080430.github.io/psychological-test/" target="_blank"> 
+            <div class="app-card card-psycho">
+                <div class="card-top">
+                    <div class="icon-box">🧠</div>
+                    <span class="action-badge">TEST ▶</span>
+                </div>
+                <div class="card-bottom">
+                    <span class="app-name">심리테스트 진단 앱</span>
+                    <span class="app-desc">숨겨진 나의 성향을 파악하는 정밀 진단</span>
+                </div>
+            </div> 
+        </a> 
+    </div> 
+
+</body> 
+</html>
